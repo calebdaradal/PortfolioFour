@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch - Contact me for your web development project or collaboration opportunities">
+    <meta name="keywords" content="contact, web developer, project inquiry, collaboration, get in touch">
+    <meta property="og:title" content="Contact - Futuristic Portfolio">
+    <meta property="og:description" content="Get in touch for project inquiries and collaboration opportunities">
+    <meta property="og:type" content="website">
+    
+    <title>Contact - Futuristic Portfolio</title>
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/pages/contact.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Include shared header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content" data-aos="fade-up">
+                    <h1 class="page-title">Get In Touch</h1>
+                    <p class="page-subtitle">Let's discuss your next project and bring your ideas to life</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Methods -->
+        <section class="contact-methods">
+            <div class="container">
+                <div class="methods-grid">
+                    <div class="method-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="method-icon">
+                            <div class="icon-placeholder"></div>
+                        </div>
+                        <h3 class="method-title">Email</h3>
+                        <p class="method-description">Send me an email for project inquiries or general questions</p>
+                        <a href="mailto:your.email@example.com" class="method-link">your.email@example.com</a>
+                    </div>
+                    <div class="method-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="method-icon">
+                            <div class="icon-placeholder"></div>
+                        </div>
+                        <h3 class="method-title">Phone</h3>
+                        <p class="method-description">Call me for immediate assistance or urgent projects</p>
+                        <a href="tel:+15551234567" class="method-link">+1 (555) 123-4567</a>
+                    </div>
+                    <div class="method-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="method-icon">
+                            <div class="icon-placeholder"></div>
+                        </div>
+                        <h3 class="method-title">Location</h3>
+                        <p class="method-description">Based in Your City, available for remote work worldwide</p>
+                        <span class="method-link">Your City, Country</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="contact-form-section">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info" data-aos="fade-right">
+                        <h2>Let's Start a Conversation</h2>
+                        <p>I'm always excited to hear about new projects and opportunities. Whether you have a clear vision or just an idea, I'd love to help bring it to life.</p>
+                        
+                        <div class="contact-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <div class="feature-text">
+                                    <h4>Free Consultation</h4>
+                                    <p>Initial project discussion at no cost</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <div class="feature-text">
+                                    <h4>Quick Response</h4>
+                                    <p>I respond to all inquiries within 24 hours</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <div class="feature-text">
+                                    <h4>Detailed Proposal</h4>
+                                    <p>Comprehensive project proposals with timelines</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="office-hours">
+                            <h3>Office Hours</h3>
+                            <div class="hours-list">
+                                <div class="hours-item">
+                                    <span>Monday - Friday:</span>
+                                    <span>9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Saturday:</span>
+                                    <span>10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Sunday:</span>
+                                    <span>Closed</span>
+                                </div>
+                            </div>
+                            <p class="hours-note">All times in EST. Emergency support available 24/7.</p>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contact-form" data-aos="fade-left">
+                        <div class="form-header">
+                            <h3>Send Me a Message</h3>
+                            <p>Fill out the form below and I'll get back to you soon</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                <label for="firstName" class="form-label">First Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                <label for="lastName" class="form-label">Last Name</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" class="form-input" required>
+                                <label for="email" class="form-label">Email Address</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" name="phone" class="form-input">
+                                <label for="phone" class="form-label">Phone Number</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" id="company" name="company" class="form-input">
+                            <label for="company" class="form-label">Company Name</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="projectType" name="projectType" class="form-input" required>
+                                <option value="">Select Project Type</option>
+                                <option value="website">Website Development</option>
+                                <option value="web-app">Web Application</option>
+                                <option value="mobile-app">Mobile App</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="redesign">Website Redesign</option>
+                                <option value="maintenance">Maintenance/Support</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="projectType" class="form-label">Project Type</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="budget" name="budget" class="form-input" required>
+                                <option value="">Select Budget Range</option>
+                                <option value="under-1k">Under $1,000</option>
+                                <option value="1k-5k">$1,000 - $5,000</option>
+                                <option value="5k-10k">$5,000 - $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="over-25k">Over $25,000</option>
+                            </select>
+                            <label for="budget" class="form-label">Budget Range</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="timeline" name="timeline" class="form-input" required>
+                                <option value="">Select Timeline</option>
+                                <option value="asap">ASAP (Rush)</option>
+                                <option value="1-month">Within 1 Month</option>
+                                <option value="2-3-months">2-3 Months</option>
+                                <option value="3-6-months">3-6 Months</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                            <label for="timeline" class="form-label">Project Timeline</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="message" name="message" class="form-input form-textarea" required></textarea>
+                            <label for="message" class="form-label">Project Details</label>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="newsletter" value="yes">
+                                <span class="checkbox-text">Subscribe to my newsletter for web development tips and updates</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-loading" style="display: none;">Sending...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Links -->
+        <section class="social-section">
+            <div class="container">
+                <div class="social-content" data-aos="fade-up">
+                    <h2>Connect With Me</h2>
+                    <p>Follow me on social media for updates, tips, and behind-the-scenes content</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <i class="icon-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="icon-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="icon-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Dribbble">
+                            <i class="icon-dribbble"></i>
+                            <span>Dribbble</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Include shared footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/components/navigation.js"></script>
+    <script src="../js/pages/contact.js"></script>
+</body>
+</html>

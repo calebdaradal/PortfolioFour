@@ -1,0 +1,35 @@
+{
+  "name": "futuristic-portfolio",
+  "version": "1.0.0",
+  "description": "A modern, responsive static portfolio website with futuristic and techy aesthetic",
+  "main": "index.html",
+  "scripts": {
+    "dev": "parcel index.html",
+    "build": "parcel build index.html --dist-dir dist",
+    "lint": "eslint js/**/*.js",
+    "format": "prettier --write .",
+    "start": "parcel index.html --open"
+  },
+  "keywords": [
+    "portfolio",
+    "static-site",
+    "responsive",
+    "futuristic",
+    "web-development"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "parcel": "^2.9.3",
+    "eslint": "^8.44.0",
+    "prettier": "^3.0.0",
+    "sass": "^1.63.6",
+    "postcss": "^8.4.24",
+    "autoprefixer": "^10.4.14"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "swiper": "^10.0.4",
+    "emailjs-com": "^3.2.0"
+  }
+}

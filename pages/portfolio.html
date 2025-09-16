@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio showcase - View my latest projects, case studies, and development work">
+    <meta name="keywords" content="portfolio, web development projects, case studies, project showcase">
+    <meta property="og:title" content="Portfolio - Futuristic Portfolio">
+    <meta property="og:description" content="Explore my portfolio of web development projects and case studies">
+    <meta property="og:type" content="website">
+    
+    <title>Portfolio - Futuristic Portfolio</title>
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/pages/portfolio.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Include shared header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content" data-aos="fade-up">
+                    <h1 class="page-title">Portfolio</h1>
+                    <p class="page-subtitle">A showcase of my latest projects and achievements</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Filter -->
+        <section class="portfolio-filter">
+            <div class="container">
+                <div class="filter-container" data-aos="fade-up" data-aos-delay="100">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="web">Web Development</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+                    <button class="filter-btn" data-filter="design">UI/UX Design</button>
+                    <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section class="portfolio-showcase">
+            <div class="container">
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Sample Portfolio Items -->
+                    <div class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="100">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>E-commerce Platform</h4>
+                                <p>React + Node.js</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>Modern E-commerce</h3>
+                                    <p>Full-stack e-commerce solution with payment integration</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">View Live</a>
+                                        <a href="#" class="btn btn-outline btn-sm">View Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">E-commerce Platform</h3>
+                            <p class="portfolio-description">A comprehensive online store with advanced filtering, secure payments, and admin dashboard.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Stripe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="mobile" data-aos="fade-up" data-aos-delay="200">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>Task Management App</h4>
+                                <p>React Native</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>TaskFlow Mobile</h3>
+                                    <p>Cross-platform task management application</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">View Demo</a>
+                                        <a href="#" class="btn btn-outline btn-sm">App Store</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">TaskFlow Mobile App</h3>
+                            <p class="portfolio-description">Cross-platform mobile app for task management with real-time sync and collaboration features.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">React Native</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Redux</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="design" data-aos="fade-up" data-aos-delay="300">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>Brand Identity</h4>
+                                <p>UI/UX Design</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>TechStart Branding</h3>
+                                    <p>Complete brand identity and design system</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">View Case Study</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Design Files</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">TechStart Brand Identity</h3>
+                            <p class="portfolio-description">Complete brand identity design including logo, color palette, typography, and design system.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">Figma</span>
+                                <span class="tech-tag">Adobe CC</span>
+                                <span class="tech-tag">Design System</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="400">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>SaaS Dashboard</h4>
+                                <p>Vue.js + Django</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>Analytics Dashboard</h3>
+                                    <p>Real-time analytics and reporting platform</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">View Live</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">SaaS Analytics Dashboard</h3>
+                            <p class="portfolio-description">Real-time analytics dashboard with interactive charts, reporting, and data visualization.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">Vue.js</span>
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">Chart.js</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="ecommerce" data-aos="fade-up" data-aos-delay="500">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>Fashion Store</h4>
+                                <p>Shopify + Custom</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>Luxury Fashion Store</h3>
+                                    <p>High-end fashion e-commerce platform</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">Visit Store</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Case Study</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">Luxury Fashion E-commerce</h3>
+                            <p class="portfolio-description">Premium fashion e-commerce store with custom features, AR try-on, and personalized recommendations.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">Shopify</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">AR.js</span>
+                                <span class="tech-tag">Custom API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="mobile" data-aos="fade-up" data-aos-delay="600">
+                        <div class="portfolio-image">
+                            <div class="image-placeholder">
+                                <h4>Fitness Tracker</h4>
+                                <p>Flutter</p>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>FitTrack Pro</h3>
+                                    <p>Comprehensive fitness tracking application</p>
+                                    <div class="project-links">
+                                        <a href="#" class="btn btn-primary btn-sm">Download</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Features</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3 class="portfolio-title">FitTrack Pro Mobile App</h3>
+                            <p class="portfolio-description">Comprehensive fitness tracking app with workout plans, progress tracking, and social features.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Dart</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Health Kit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Project -->
+        <section class="featured-project">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Featured Project</h2>
+                    <p class="section-subtitle">Spotlight on a recent successful project</p>
+                </div>
+                <div class="featured-content">
+                    <div class="featured-image" data-aos="fade-right">
+                        <div class="image-placeholder">
+                            <h3>E-commerce Platform</h3>
+                            <p>Complete online store solution</p>
+                        </div>
+                    </div>
+                    <div class="featured-details" data-aos="fade-left">
+                        <h3 class="featured-title">Modern E-commerce Platform</h3>
+                        <p class="featured-description">A comprehensive e-commerce solution built with React and Node.js, featuring advanced product filtering, secure payment processing, and an intuitive admin dashboard.</p>
+                        
+                        <div class="featured-tech">
+                            <h4>Technologies Used</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Stripe</span>
+                                <span class="tech-tag">AWS</span>
+                            </div>
+                        </div>
+                        
+                        <div class="featured-highlights">
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Advanced product search and filtering</li>
+                                <li>Secure payment processing with Stripe</li>
+                                <li>Real-time inventory management</li>
+                                <li>Mobile-responsive design</li>
+                                <li>Admin dashboard with analytics</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="featured-actions">
+                            <a href="#" class="btn btn-primary">View Live Demo</a>
+                            <a href="#" class="btn btn-outline">View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content" data-aos="fade-up">
+                    <h2>Like What You See?</h2>
+                    <p>Let's create something amazing together for your next project.</p>
+                    <div class="cta-actions">
+                        <a href="../pages/contact.html" class="btn btn-primary">Start a Project</a>
+                        <a href="../pages/services.html" class="btn btn-outline">View Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Include shared footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/components/navigation.js"></script>
+    <script src="../js/pages/portfolio.js"></script>
+</body>
+</html>

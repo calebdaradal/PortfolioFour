@@ -1,0 +1,894 @@
+/* ==========================================================================
+   Contact Page Specific Styles
+   ========================================================================== */
+
+/* Additional CSS Variables for Contact Page */
+:root {
+  --color-form-bg: rgba(255, 255, 255, 0.03);
+  --color-form-border: rgba(0, 245, 255, 0.2);
+  --color-form-focus: rgba(0, 245, 255, 0.4);
+  --color-input-bg: rgba(255, 255, 255, 0.05);
+  --color-input-text: var(--color-text-primary);
+  --color-placeholder: var(--color-text-muted);
+  --color-method-bg: rgba(255, 255, 255, 0.02);
+  --color-method-hover: rgba(0, 245, 255, 0.1);
+  --color-selection: rgba(57, 255, 20, 0.2);
+  --color-border-light: rgba(0, 245, 255, 0.15);
+  --color-error: #ff073a;
+  --color-success: #00ff88;
+}
+
+/* ==========================================================================
+   Page Header Enhancement
+   ========================================================================== */
+.page-header {
+  position: relative;
+  padding: var(--space-4xl) 0 var(--space-3xl);
+  background: linear-gradient(135deg, rgba(57, 255, 20, 0.1) 0%, rgba(0, 245, 255, 0.1) 100%);
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(57, 255, 20, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-header-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-secondary);
+  margin-bottom: var(--space-md);
+  text-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-light);
+}
+
+/* ==========================================================================
+   Contact Methods Section
+   ========================================================================== */
+.contact-methods {
+  padding: var(--space-4xl) 0;
+}
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-2xl);
+  margin-top: var(--space-3xl);
+}
+
+.method-item {
+  background: var(--color-method-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.method-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  transform: scaleX(0);
+  transition: var(--transition-base);
+}
+
+.method-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary);
+  background: var(--color-method-hover);
+}
+
+.method-item:hover::before {
+  transform: scaleX(1);
+}
+
+.method-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-lg);
+  position: relative;
+}
+
+.icon-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+}
+
+.icon-placeholder::before {
+  content: '📧';
+  font-size: var(--font-size-2xl);
+}
+
+.method-item:nth-child(2) .icon-placeholder::before {
+  content: '📞';
+}
+
+.method-item:nth-child(3) .icon-placeholder::before {
+  content: '📍';
+}
+
+.method-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.method-description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.method-link {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-secondary);
+  font-size: var(--font-size-lg);
+  transition: var(--transition-base);
+  display: inline-block;
+}
+
+.method-link:hover {
+  color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+a.method-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Contact Form Section
+   ========================================================================== */
+.contact-form-section {
+  padding: var(--space-4xl) 0;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.02) 0%, rgba(57, 255, 20, 0.02) 100%);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4xl);
+  align-items: start;
+}
+
+/* Contact Info */
+.contact-info h2 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-3xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+
+.contact-info h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.contact-info > p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2xl);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-lg);
+}
+
+.contact-features {
+  margin-bottom: var(--space-3xl);
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-form-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+}
+
+.feature-item:hover {
+  transform: translateX(5px);
+  border-color: var(--color-primary);
+  background: var(--color-method-hover);
+}
+
+.feature-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-text h4 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.feature-text p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+/* Office Hours */
+.office-hours {
+  background: var(--color-form-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  backdrop-filter: blur(10px);
+}
+
+.office-hours h3 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  color: var(--color-secondary);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.hours-list {
+  margin-bottom: var(--space-md);
+}
+
+.hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.hours-item:last-child {
+  border-bottom: none;
+}
+
+.hours-item span:first-child {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.hours-item span:last-child {
+  color: var(--color-text-secondary);
+}
+
+.hours-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Contact Form Styling
+   ========================================================================== */
+.contact-form {
+  background: var(--color-form-bg);
+  border: 1px solid var(--color-form-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  backdrop-filter: blur(15px);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.form-header h3 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2xl);
+  color: var(--color-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.form-header p {
+  color: var(--color-text-secondary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  position: absolute;
+  top: 50%;
+  left: var(--space-md);
+  transform: translateY(-50%);
+  color: var(--color-placeholder);
+  transition: var(--transition-base);
+  pointer-events: none;
+  font-size: var(--font-size-base);
+  background: transparent;
+  padding: 0 var(--space-xs);
+  z-index: 2;
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--space-md);
+  background: var(--color-input-bg);
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  color: var(--color-input-text);
+  font-size: var(--font-size-base);
+  transition: var(--transition-base);
+  position: relative;
+  z-index: 1;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-form-focus);
+  background: rgba(0, 245, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.1);
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+  top: 0;
+  left: var(--space-md);
+  transform: translateY(-50%);
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  background: var(--color-bg-primary);
+}
+
+.form-input::placeholder {
+  color: transparent;
+}
+
+.form-input:focus::placeholder {
+  color: var(--color-placeholder);
+}
+
+/* Select Styling */
+.form-input[type="select"],
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+select.form-input option {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  padding: var(--space-sm);
+}
+
+/* Textarea Styling */
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Checkbox Styling */
+.checkbox-group {
+  margin-bottom: var(--space-xl);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  cursor: pointer;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  transition: var(--transition-base);
+}
+
+.checkbox-label:hover {
+  background: var(--color-method-hover);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--color-input-bg);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-base);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox-label input[type="checkbox"]:checked::before {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-bg-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: 12px;
+}
+
+.checkbox-text {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+/* Enhanced Button Styling for Contact Page */
+.btn-full {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-bg-primary);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-md) var(--space-xl);
+  font-family: var(--font-family-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-height: 50px;
+}
+
+.btn-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.btn-full:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    var(--shadow-xl),
+    0 0 30px rgba(0, 245, 255, 0.4);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+}
+
+.btn-full:hover::before {
+  left: 100%;
+}
+
+.btn-full:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-text,
+.btn-loading {
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.btn-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.form-submitting .btn-text {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.form-submitting .btn-loading {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Form Animation States */
+.form-input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+
+.form-input:valid:not(:focus):not(:placeholder-shown) {
+  border-color: var(--color-success);
+}
+
+/* ==========================================================================
+   Social Section
+   ========================================================================== */
+.social-section {
+  padding: var(--space-4xl) 0;
+  background: linear-gradient(135deg, rgba(57, 255, 20, 0.02) 0%, rgba(0, 245, 255, 0.02) 100%);
+}
+
+.social-content {
+  text-align: center;
+}
+
+.social-content h2 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-3xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.social-content p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2xl);
+  font-size: var(--font-size-lg);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--color-form-bg);
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  text-decoration: none;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+  transition: all var(--transition-slow);
+}
+
+.social-link:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  box-shadow: 
+    var(--shadow-lg),
+    0 0 30px rgba(0, 245, 255, 0.3);
+  color: var(--color-primary);
+  background: rgba(0, 245, 255, 0.08);
+}
+
+.social-link:hover::before {
+  left: 100%;
+}
+
+.social-link i {
+  font-size: var(--font-size-2xl);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: 50%;
+  color: var(--color-bg-primary);
+  margin-bottom: var(--space-xs);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link:hover i {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+}
+
+.social-link span {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-base);
+}
+
+.social-link:hover span {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Icon placeholder styles - Enhanced with better emoji display */
+.icon-github::before { 
+  content: '🐙'; 
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-linkedin::before { 
+  content: '💼'; 
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-twitter::before { 
+  content: '🐦'; 
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-dribbble::before { 
+  content: '🏀'; 
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Alternative icon styling with Unicode symbols */
+.social-link[aria-label="GitHub"] i::before {
+  content: '⚡';
+}
+
+.social-link[aria-label="LinkedIn"] i::before {
+  content: '💼';
+}
+
+.social-link[aria-label="Twitter"] i::before {
+  content: '🐦';
+}
+
+.social-link[aria-label="Dribbble"] i::before {
+  content: '🎨';
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (min-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .social-links {
+    gap: var(--space-2xl);
+  }
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: var(--font-size-5xl);
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-5xl);
+  }
+  
+  .methods-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .contact-form {
+    padding: var(--space-3xl);
+  }
+  
+  .form-row {
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 1200px) {
+  .social-links {
+    gap: var(--space-3xl);
+  }
+}
+
+/* ==========================================================================
+   Animation Enhancements
+   ========================================================================== */
+
+/* Form submission states - Enhanced */
+.form-submitting .btn-text {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.8);
+}
+
+.form-submitting .btn-loading {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.form-submitting .btn-full {
+  background: linear-gradient(135deg, var(--color-text-muted), var(--color-border-light));
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-success {
+  animation: successPulse 0.6s ease-out;
+}
+
+.form-success .btn-full {
+  background: linear-gradient(135deg, var(--color-success), var(--color-secondary));
+}
+
+@keyframes successPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Input focus animations */
+.form-input:focus {
+  animation: inputFocus 0.3s ease-out;
+}
+
+@keyframes inputFocus {
+  0% { 
+    border-color: var(--color-border-light);
+    box-shadow: none;
+  }
+  100% { 
+    border-color: var(--color-form-focus);
+    box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.1);
+  }
+}
+
+/* Method item animations */
+.method-item {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.method-item:nth-child(1) { animation-delay: 0.1s; }
+.method-item:nth-child(2) { animation-delay: 0.2s; }
+.method-item:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Social link hover animations */
+.social-link:hover i {
+  animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 60%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+  80% { transform: translateY(-2px); }
+}
+
+/* Enhanced loading animation */
+.btn-loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: var(--space-sm);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Selection styling */
+::selection {
+  background: var(--color-selection);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background: var(--color-selection);
+  color: var(--color-text-primary);
+}

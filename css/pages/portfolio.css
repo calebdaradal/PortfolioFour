@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Portfolio Page Specific Styles
+   ========================================================================== */
+
+/* Additional CSS Variables for Portfolio Page */
+:root {
+  --color-filter-bg: rgba(255, 255, 255, 0.05);
+  --color-filter-active: rgba(0, 245, 255, 0.2);
+  --color-portfolio-overlay: rgba(0, 0, 0, 0.8);
+  --color-portfolio-border: rgba(0, 245, 255, 0.2);
+  --color-tech-tag-bg: rgba(0, 245, 255, 0.1);
+  --color-featured-bg: rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================================
+   Page Header Enhancement
+   ========================================================================== */
+.page-header {
+  position: relative;
+  padding: var(--space-4xl) 0 var(--space-3xl);
+  background: linear-gradient(135deg, rgba(181, 55, 247, 0.1) 0%, rgba(0, 245, 255, 0.1) 100%);
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(181, 55, 247, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-header-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+  text-shadow: 0 0 20px rgba(181, 55, 247, 0.5);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-light);
+}
+
+/* ==========================================================================
+   Portfolio Filter Section
+   ========================================================================== */
+.portfolio-filter {
+  padding: var(--space-3xl) 0;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.02) 0%, rgba(181, 55, 247, 0.02) 100%);
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-filter-bg);
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+  transition: var(--transition-base);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-btn:hover::before {
+  left: 100%;
+}
+
+.filter-btn.active {
+  background: var(--color-filter-active);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.filter-btn.active::before {
+  background: none;
+}
+
+/* ==========================================================================
+   Portfolio Showcase Section
+   ========================================================================== */
+.portfolio-showcase {
+  padding: var(--space-4xl) 0;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--space-2xl);
+  margin-top: var(--space-3xl);
+}
+
+.portfolio-item {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-portfolio-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition-base);
+  opacity: 1;
+  transform: scale(1);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.portfolio-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transition: var(--transition-base);
+}
+
+.portfolio-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary);
+}
+
+.portfolio-item:hover::before {
+  transform: scaleX(1);
+}
+
+/* Portfolio Item States for Filtering */
+.portfolio-item.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.portfolio-item.filtering {
+  transition: all 0.5s ease-out;
+}
+
+/* Portfolio Image Container */
+.portfolio-image {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.image-placeholder h4 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+  position: relative;
+  z-index: 2;
+}
+
+.image-placeholder p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  position: relative;
+  z-index: 2;
+}
+
+/* Portfolio Overlay */
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-portfolio-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-base);
+  backdrop-filter: blur(5px);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: var(--space-lg);
+  transform: translateY(20px);
+  transition: var(--transition-base);
+}
+
+.portfolio-item:hover .overlay-content {
+  transform: translateY(0);
+}
+
+.overlay-content h3 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.overlay-content p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.project-links {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Portfolio Info */
+.portfolio-info {
+  padding: var(--space-xl);
+}
+
+.portfolio-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.portfolio-description {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-lg);
+}
+
+.portfolio-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tech-tag {
+  background: var(--color-tech-tag-bg);
+  color: var(--color-primary);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid var(--color-border-light);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.2), transparent);
+  transition: var(--transition-base);
+}
+
+.tech-tag:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.tech-tag:hover::before {
+  left: 100%;
+}
+
+/* ==========================================================================
+   Featured Project Section
+   ========================================================================== */
+.featured-project {
+  padding: var(--space-5xl) 0;
+  background: linear-gradient(135deg, rgba(181, 55, 247, 0.02) 0%, rgba(0, 245, 255, 0.02) 100%);
+}
+
+.featured-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4xl);
+  margin-top: var(--space-3xl);
+  align-items: center;
+}
+
+.featured-image {
+  position: relative;
+}
+
+.featured-image .image-placeholder {
+  height: 400px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-image .image-placeholder::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+}
+
+.featured-details {
+  background: var(--color-featured-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3xl);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.featured-details::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+}
+
+.featured-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2xl);
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.featured-description {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-2xl);
+  font-size: var(--font-size-lg);
+}
+
+.featured-tech,
+.featured-highlights {
+  margin-bottom: var(--space-2xl);
+}
+
+.featured-tech h4,
+.featured-highlights h4 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.featured-highlights ul {
+  list-style: none;
+  padding: 0;
+}
+
+.featured-highlights li {
+  color: var(--color-text-secondary);
+  padding: var(--space-sm) 0;
+  position: relative;
+  padding-left: var(--space-xl);
+  line-height: var(--line-height-relaxed);
+}
+
+.featured-highlights li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: var(--space-sm);
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-bold);
+  width: 20px;
+  height: 20px;
+  background: rgba(57, 255, 20, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.featured-actions {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   CTA Section
+   ========================================================================== */
+.cta-section {
+  padding: var(--space-4xl) 0;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.05) 0%, rgba(181, 55, 247, 0.05) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-3xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.cta-content p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-2xl);
+  line-height: var(--line-height-relaxed);
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (min-width: 576px) {
+  .filter-container {
+    gap: var(--space-lg);
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+  
+  .featured-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: var(--font-size-5xl);
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .featured-content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5xl);
+  }
+  
+  .filter-container {
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 992px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .featured-content {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .portfolio-grid {
+    gap: var(--space-3xl);
+  }
+  
+  .featured-content {
+    gap: var(--space-4xl);
+  }
+}
+
+@media (max-width: 575px) {
+  .filter-btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-xs);
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .project-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .featured-details {
+    padding: var(--space-xl);
+  }
+  
+  .cta-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Animation Enhancements
+   ========================================================================== */
+
+/* Portfolio Item Animation */
+.portfolio-item {
+  animation: portfolioFadeIn 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.portfolio-item:nth-child(1) { animation-delay: 0.1s; }
+.portfolio-item:nth-child(2) { animation-delay: 0.2s; }
+.portfolio-item:nth-child(3) { animation-delay: 0.3s; }
+.portfolio-item:nth-child(4) { animation-delay: 0.4s; }
+.portfolio-item:nth-child(5) { animation-delay: 0.5s; }
+.portfolio-item:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes portfolioFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Filter Button Animations */
+.filter-btn {
+  animation: filterSlideIn 0.4s ease-out forwards;
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.filter-btn:nth-child(1) { animation-delay: 0.1s; }
+.filter-btn:nth-child(2) { animation-delay: 0.2s; }
+.filter-btn:nth-child(3) { animation-delay: 0.3s; }
+.filter-btn:nth-child(4) { animation-delay: 0.4s; }
+.filter-btn:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes filterSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Overlay Animation */
+.portfolio-overlay {
+  animation: overlayFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(5px);
+  }
+}
+
+/* Tech Tag Hover Animation */
+.tech-tag:hover {
+  animation: tagPulse 0.4s ease-out;
+}
+
+@keyframes tagPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Featured Project Animation */
+.featured-image:hover .image-placeholder {
+  animation: featuredGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes featuredGlow {
+  from {
+    box-shadow: var(--shadow-xl);
+  }
+  to {
+    box-shadow: 
+      var(--shadow-xl),
+      0 0 50px rgba(181, 55, 247, 0.3),
+      0 0 100px rgba(0, 245, 255, 0.2);
+  }
+}
+
+/* Enhanced Hover Effects */
+.portfolio-item:hover .portfolio-title {
+  color: var(--color-secondary);
+  transition: var(--transition-base);
+}
+
+.portfolio-item:hover .tech-tag {
+  transform: translateY(-2px);
+  transition: var(--transition-fast);
+}
+
+.featured-details:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-accent);
+  transition: var(--transition-base);
+}
+
+/* Loading Animation for Portfolio Items */
+.portfolio-item.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.portfolio-item.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border-light);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Selection styling */
+::selection {
+  background: var(--color-selection);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background: var(--color-selection);
+  color: var(--color-text-primary);
+}
+
+/* Smooth scrolling enhancement */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced focus states for accessibility */
+.filter-btn:focus,
+.portfolio-item:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .portfolio-overlay,
+  .filter-container {
+    display: none !important;
+  }
+  
+  .portfolio-item {
+    break-inside: avoid;
+  }
+}
